@@ -1,0 +1,64 @@
+<h1>Track Package</h1>
+<form #searchForm="ngForm" (ngSubmit)="searchOrder()" class="search-form">
+  <div class="form-group">
+    <label for="tracking">No. de Tracking</label>
+    <input
+      type="text"
+      id="tracking"
+      name="tracking"
+      [(ngModel)]="tracking"
+      required
+      pattern="[A-Za-z]{12}"
+      #trackingInput="ngModel"
+      [ngClass]="{'invalid': trackingInput.invalid && trackingInput.touched}"
+    >
+    <div class="error" *ngIf="trackingInput.invalid && trackingInput.touched">
+      <span *ngIf="trackingInput.errors?.['required']">Por favor ingresar Tracking ID.</span>
+      <span *ngIf="trackingInput.errors?.['pattern']">El tracking ID no es valido.</span>
+    </div>
+  </div>
+  <button type="submit" [disabled]="searchForm.invalid">Search</button>
+</form>
+
+<div *ngIf="orden" class="order-details">
+  <h2>Detalle de la Orden</h2>
+  <p><strong>Numero de Paquete:</strong> {{ orden.paquete }}</p>
+  <p><strong>Nombre:</strong> {{ orden.nombre }}, {{ orden.apellido}}</p>
+  <p><strong>Dirección:</strong>{{ orden.calle }} calle , {{ orden.avenida }} avenida, Zona {{ orden.zona }}. {{ orden.municipio }}, {{ orden.departamento }}</p>
+  <p><strong>Email:</strong> {{ orden.email }}</p>
+  <p><strong>Estado Actual:</strong> {{ orden.estado }}, por {{ orden.responsable}} || {{orden.comentario}}</p>
+
+  <h3>Historial del Paquete</h3>
+  <table class="history-table">
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th>Comentario</th>
+        <th>Responsable</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{{ orden.fecha | date:'short' }}</td>
+        <td>Creado</td>
+        <td>Nueva Orden</td>
+        <td>Oscar Rosales</td>
+      </tr>
+      <tr *ngFor="let update of getSortedUpdates()">
+        <td>{{ update.fecha |  date:'short' }}</td>
+        <td>{{ update.estado }}</td>
+        <td>{{ update.comentario }}</td>
+        <td>{{ update.responsable }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="modal" *ngIf="showModal">
+  <div class="modal-content">
+    <h2>Rastrear Paquete</h2>
+    <p>{{ modalMessage }}</p>
+    <button (click)="closeModal()">Cerrar</button>
+  </div>
+</div>

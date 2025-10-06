@@ -1,0 +1,167 @@
+<h1>Create Order</h1>
+<form #orderForm="ngForm" (ngSubmit)="onSubmit(orderForm)" class="order-form">
+  <div class="form-group">
+    <label for="nombre">Nombre</label>
+    <input
+      type="text"
+      id="nombre"
+      name="nombre"
+      [(ngModel)]="orden.nombre"
+      required
+      pattern="[A-Za-z\s]+"
+      #nombre="ngModel"
+      [ngClass]="{'invalid': nombre.invalid && nombre.touched}"
+    >
+    <div class="error" *ngIf="nombre.invalid && nombre.touched">
+      <span *ngIf="nombre.errors?.['required']">Por favor ingrese su nombre.</span>
+      <span *ngIf="nombre.errors?.['pattern']">El nombre incluye caracteres no permitidos</span>
+    </div>
+  </div>
+  
+  <div class="form-group">
+    <label for="apellido">Apellido</label>
+    <input
+      type="text"
+      id="apellido"
+      name="apellido"
+      [(ngModel)]="orden.apellido"
+      required
+      pattern="[A-Za-z\s]+"
+      #apellido="ngModel"
+      [ngClass]="{'invalid': apellido.invalid && apellido.touched}"
+    >
+    <div class="error" *ngIf="apellido.invalid && apellido.touched">
+      <span *ngIf="apellido.errors?.['required']">Por favor ingrese su apellido.</span>
+      <span *ngIf="apellido.errors?.['pattern']">El apellido incluye caracteres no permitidos</span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="calle">Calle</label>
+    <input
+      type="text"
+      id="calle"
+      name="calle"
+      [(ngModel)]="orden.calle"
+      required
+      #calle="ngModel"
+      [ngClass]="{'invalid': calle.invalid && calle.touched}"
+    >
+    <div class="error" *ngIf="calle.invalid && calle.touched">
+      <span>Por favor ingrese la calle.</span>
+    </div>
+  </div>
+
+<div class="form-group">
+    <label for="avenida">Avenida</label>
+    <input
+      type="text"
+      id="avenida"
+      name="avenida"
+      [(ngModel)]="orden.avenida"
+      required
+      #avenida="ngModel"
+      [ngClass]="{'invalid': avenida.invalid && avenida.touched}"
+    >
+    <div class="error" *ngIf="avenida.invalid && avenida.touched">
+      <span>Por favor ingrese la avenida.</span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="zona">Zona</label>
+    <input
+      type="text"
+      id="zona"
+      name="zona"
+      [(ngModel)]="orden.zona"
+      required
+      #zona="ngModel"
+      [ngClass]="{'invalid': zona.invalid && zona.touched}"
+    >
+    <div class="error" *ngIf="zona.invalid && zona.touched">
+      <span>Por favor ingrese su zona.</span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="municipio">Municipio</label>
+    <input
+      type="text"
+      id="municipio"
+      name="municipio"
+      [(ngModel)]="orden.municipio"
+      required
+      #municipio="ngModel"
+      [ngClass]="{'invalid': municipio.invalid && municipio.touched}"
+    >
+    <div class="error" *ngIf="municipio.invalid && municipio.touched">
+      <span>Por favor ingrese el municipio.</span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="departamento">Departamento</label>
+    <input
+      type="text"
+      id="departamento"
+      name="departamento"
+      [(ngModel)]="orden.departamento"
+      required
+      #departamento="ngModel"
+      [ngClass]="{'invalid': departamento.invalid && departamento.touched}"
+    >
+    <div class="error" *ngIf="departamento.invalid && departamento.touched">
+      <span>Por favor ingrese el departamento.</span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      [(ngModel)]="orden.email"
+      required
+      pattern="^[a-zA-Z0-9._%+-]+@(gmail\.com|outlook\.com)$"
+      #email="ngModel"
+      [ngClass]="{'invalid': email.invalid && email.touched}"
+    >
+    <div class="error" *ngIf="email.invalid && email.touched">
+      <span *ngIf="email.errors?.['required']">Por favor ingrese su email.</span>
+      <span *ngIf="email.errors?.['pattern']">Solo se permiten correos de outlook y gmail.</span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="descripcion">Descripción</label>
+    <textarea
+      id="descripcion"
+      name="descripcion"
+      [(ngModel)]="orden.descripcion"
+      required
+      minlength="40"
+      maxlength="120"
+      #descripcion="ngModel"
+      [ngClass]="{'invalid': descripcion.invalid && descripcion.touched}"
+    ></textarea>
+    <div class="error" *ngIf="descripcion.invalid && descripcion.touched">
+      <span *ngIf="descripcion.errors?.['required']">Por favor Ingrese una descripción.</span>
+      <span *ngIf="descripcion.errors?.['minlength']">La descripcion debe tener al menos 40 caracteres.</span>
+      <span *ngIf="descripcion.errors?.['maxlength']">La descripcion no debe tener más de 120 caracteres.</span>
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="orderForm.invalid">Crear Orden</button>
+</form>
+
+<div class="modal" *ngIf="showModal">
+  <div class="modal-content">
+    <h2>Orden Creada</h2>
+    <p>Orden generada con exito.</p>
+    <p><strong>No. Paquete:</strong> {{ paquete }}</p>
+    <p><strong>Tracking ID:</strong> {{ tracking }}</p>
+    <button (click)="closeModal()">Cerrar</button>
+  </div>
+</div>

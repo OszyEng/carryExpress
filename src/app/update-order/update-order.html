@@ -1,0 +1,99 @@
+<h1>Update Order</h1>
+<form #searchForm="ngForm" (ngSubmit)="searchOrder()" class="search-form">
+  <div class="form-group">
+    <label for="paquete">Número de Paquete</label>
+    <input
+      type="text"
+      id="paquete"
+      name="paquete"
+      [(ngModel)]="paquete"
+      required
+      pattern="[0-9]{6}"
+      #paqueteInput="ngModel"
+      [ngClass]="{'invalid': paqueteInput.invalid && paqueteInput.touched}"
+    >
+    <div class="error" *ngIf="paqueteInput.invalid && paqueteInput.touched">
+      <span *ngIf="paqueteInput.errors?.['required']">Por Favor ingrese el número de paquete.</span>
+      <span *ngIf="paqueteInput.errors?.['pattern']">Ingrese un número de paquete válido.</span>
+    </div>
+  </div>
+  <button type="submit" [disabled]="searchForm.invalid">Buscar</button>
+</form>
+
+<div *ngIf="orden" class="order-details">
+  <h2>Detalle de la Orden</h2>
+  <p><strong>Nombre:</strong> {{ orden.nombre }}, {{ orden.apellido}}</p>
+  <p><strong>Dirección:</strong> {{ orden.calle }} calle, {{ orden.avenida }} avenida, Zona {{ orden.zona }}. {{ orden.municipio }}, {{ orden.departamento }}</p>
+  <p><strong>Email:</strong> {{ orden.email }}</p>
+  <p><strong>Estado:</strong> {{ orden.estado }}, por {{ orden.responsable}} || {{orden.comentario}}</p>
+  <br>
+
+  <form #updateForm="ngForm" (ngSubmit)="onSubmit(updateForm)" class="update-form">
+    <div class="form-group">
+      <label for="estadoNew">Cambiar Estado:</label>
+      <select
+        id="estadoNew"
+        name="estadoNew"
+        [(ngModel)]="estadoNew"
+        required
+        #estadoNewInput="ngModel"
+        [ngClass]="{'invalid': estadoNewInput.invalid && estadoNewInput.touched}"
+      >
+        <option *ngFor="let estado of getValidStatusOptions()" [value]="estado">
+          {{ estado }}
+        </option>
+      </select>
+      <div class="error" *ngIf="estadoNewInput.invalid && estadoNewInput.touched">
+        <span>Ingrese un nuevo estado</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="comentarioNew">Comentario</label>
+      <input
+        type="text"
+        id="comentarioNew"
+        name="comentarioNew"
+        [(ngModel)]="comentarioNew"
+        required
+        minlength="20"
+        maxlength="40"
+        #comentarioInput="ngModel"
+        [ngClass]="{'invalid': comentarioInput.invalid && comentarioInput.touched}"
+      >
+      <div class="error" *ngIf="comentarioInput.invalid && comentarioInput.touched">
+        <span *ngIf="comentarioInput.errors?.['required']">Por favor ingrese un comentario.</span>
+        <span *ngIf="comentarioInput.errors?.['minlength']">El comentario debe tener al menos 20 caracteres.</span>
+        <span *ngIf="comentarioInput.errors?.['maxlength']">El comentario no debe exceder 40 caracteres.</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="responsableNew">Responsable</label>
+      <input
+        type="text"
+        id="responsableNew"
+        name="responsableNew"
+        [(ngModel)]="responsableNew"
+        required
+        pattern="[A-Za-z\s]+"
+        #responsableInput="ngModel"
+        [ngClass]="{'invalid': responsableInput.invalid && responsableInput.touched}"
+      >
+      <div class="error" *ngIf="responsableInput.invalid && responsableInput.touched">
+        <span *ngIf="responsableInput.errors?.['required']">Por favor ingrese identificaión del responsable.</span>
+        <span *ngIf="responsableInput.errors?.['pattern']">El nombre del responsable contiene caracteres no permitidos.</span>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="updateForm.invalid">Actualizar</button>
+  </form>
+</div>
+
+<div class="modal" *ngIf="showModal">
+  <div class="modal-content">
+    <h2>Actualización</h2>
+    <p>{{ modalMessage }}</p>
+    <button (click)="closeModal()">Cerrar</button>
+  </div>
+</div>
